@@ -75,7 +75,7 @@ export const FAQS: Faq[] = [
   {
     question: "What happens if I miss a session?",
     answer:
-      "The sessions are the core of the value, but life happens. All sessions are recorded and uploaded to the cohort portal. Just catch up before the next week starts so you stay on pace with the group.",
+      "The sessions are the core of the value, but life happens. Every session is recorded and shared with your cohort along with that week's resources. Just catch up before the next week starts so you stay on pace with the group.",
   },
   {
     question: "Is this a guarantee I'll get into a top school?",
