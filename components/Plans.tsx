@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Reveal from "./Reveal";
 import { BLUEPRINT, FAQS } from "@/lib/blueprint";
+import { PAYMENT_LINKS, type PlanId } from "@/lib/config";
 
 const PLANS = [
   {
@@ -15,7 +16,7 @@ const PLANS = [
     bullets: [
       "5 live sessions on precision targeting, branding, networking, and interview prep",
       "Action templates, scripts, and checklists",
-      "Access to the internal cohort portal with session recordings",
+      "Every session recording + downloadable resources after each week",
     ],
     cta: "Join College Cohort",
   },
@@ -28,15 +29,20 @@ const PLANS = [
     bullets: [
       "Clarity on academic and extracurricular positioning",
       "Guidance on personal brand and story for applications",
-      "Access to the internal cohort portal with session recordings",
+      "Every session recording + downloadable resources after each week",
     ],
     cta: "Join High School Cohort",
   },
 ];
 
-function selectPlan(planId: string) {
-  // Stripe checkout lands here in v2. For v1, route interest to the
-  // contact form with the matching role pre-selected.
+function selectPlan(planId: PlanId) {
+  const link = PAYMENT_LINKS[planId];
+  if (link) {
+    window.open(link, "_blank", "noopener");
+    return;
+  }
+  // No payment link configured yet — route interest to the contact form
+  // with the matching role pre-selected.
   window.dispatchEvent(new CustomEvent("select-plan", { detail: planId }));
   document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
 }
@@ -83,13 +89,15 @@ export default function Plans() {
                 ))}
               </ul>
               <button
-                onClick={() => selectPlan(plan.id)}
+                onClick={() => selectPlan(plan.id as PlanId)}
                 className="btn-primary mt-8 w-full"
               >
                 {plan.cta}
               </button>
               <p className="mt-3 text-center text-xs text-silver-dim">
-                Secure on-site payment powered by Stripe — coming online soon.
+                {PAYMENT_LINKS[plan.id as PlanId]
+                  ? "Secure checkout powered by Stripe."
+                  : "Checkout opening soon — reach out below to reserve your spot."}
               </p>
             </div>
           </Reveal>

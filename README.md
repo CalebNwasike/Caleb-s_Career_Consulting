@@ -33,16 +33,31 @@ Drop your professional headshot into `public/` (e.g. `public/headshot.jpg`)
 and update `HEADSHOT_SRC` at the top of `components/Hero.tsx`. A styled
 placeholder (`public/headshot.svg`) ships in its place.
 
-## Planned for v2 (per the implementation guide)
+## Payments (manual phase — Stripe Payment Links)
+
+The plan buttons open Stripe Payment Links. Create one per cohort in the
+Stripe dashboard (Payment Links → New; add a custom field like "Preferred
+start Monday"), then paste the two URLs into `.env.local` / Vercel env vars
+(see `.env.example`) or directly into `lib/config.ts`. While a link is
+unset, its button falls back to the contact form, so the site keeps working.
+Use test-mode links (`buy.stripe.com/test_...`) until launch, then swap for
+live ones.
+
+## Contact form
+
+`app/api/contact/route.ts` forwards submissions through FormSubmit
+(formsubmit.co) to `CONTACT_EMAIL` — no account or API key needed. The very
+first submission triggers a one-time activation email; click its confirm
+link and delivery works from then on.
+
+## Planned for later (per the implementation guide)
 
 1. **Clerk** — sign up / sign in, protect `/dashboard`.
 2. **Supabase** — cohorts, enrollments, sessions, progress tables + storage
    buckets for recordings and resources (signed URLs).
-3. **Stripe** — on-site checkout (Elements) from the Plans cards; enrollment
-   record on success, redirect to dashboard.
-4. **Contact form backend** — the form currently confirms client-side only;
-   wire it to an API route / email service.
-5. Deploy on **Vercel**.
+3. **Stripe embedded checkout** — on-site Elements flow replacing Payment
+   Links; enrollment record on success, redirect to dashboard.
+4. Deploy on **Vercel**.
 
 ## Content sources
 
