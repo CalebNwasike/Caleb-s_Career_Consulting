@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0f0d"/>
+      <stop offset="100%" stop-color="#101816"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#00D68F" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#00D68F" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg)"/>
+  <rect width="400" height="500" fill="url(#glow)"/>
+  <g fill="#1d2b26">
+    <circle cx="200" cy="185" r="75"/>
+    <path d="M 70 430 Q 70 310 200 310 Q 330 310 330 430 L 330 500 L 70 500 Z"/>
+  </g>
+  <g fill="none" stroke="#00D68F" stroke-opacity="0.5" stroke-width="2">
+    <circle cx="200" cy="185" r="75"/>
+    <path d="M 70 430 Q 70 310 200 310 Q 330 310 330 430"/>
+  </g>
+  <text x="200" y="52" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#9CA3AF">Professional headshot goes here</text>
+  <text x="200" y="74" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#6B7280">Replace public/headshot.svg with headshot.jpg</text>
+</svg>
